@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class RemoveDuplicatesArray {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter size of array: ");
+        int n = sc.nextInt();
+
+        int arr[] = new int[n];
+
+        System.out.println("Enter array elements:");
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.println("Array after removing duplicates:");
+
+        for (int i = 0; i < n; i++) {
+
+            int j;
+
+            // Check duplicate
+            for (j = 0; j < i; j++) {
+
+                if (arr[i] == arr[j]) {
+                    break;
+                }
+            }
+
+            // Print only unique element
+            if (i == j) {
+                System.out.print(arr[i] + " ");
+            }
+        }
+
+        sc.close();
+    }
+}
